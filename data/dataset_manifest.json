@@ -1,0 +1,57 @@
+{
+  "dataset_name": "geoadapt-postgis-smart-routing-sft-v1",
+  "seed": 42,
+  "total_examples": 1200,
+  "train_examples": 1079,
+  "eval_examples": 121,
+  "files": {
+    "train_chat_jsonl": {
+      "path": "train.jsonl",
+      "sha256": "a0a65cce72d0ae88b1bebb62781937f851969eef5063c39afb3496de72c3204f"
+    },
+    "adaption_adaptive_data_jsonl": {
+      "path": "adaption_adaptive_data_train.jsonl",
+      "sha256": "c6f18afd93c5200cc0c0c7b2f9ad08fc52669770b13f119ce5f191d1d734ba76",
+      "recommended_column_mapping": {
+        "prompt": "instruction",
+        "completion": "output"
+      }
+    },
+    "eval_benchmark_jsonl": {
+      "path": "eval.jsonl",
+      "sha256": "5f511782b90fb2d561593e680ad15dadc95880eca1e75c4a7a3e79305821abe8"
+    }
+  },
+  "scenario_distribution": {
+    "train": {
+      "postgis_complex_v0": 88,
+      "smart_route_balanced_eta_risk": 157,
+      "postgis_complex_v2": 88,
+      "postgis_proximity_dwithin": 302,
+      "smart_route_lowest_predicted_eta": 81,
+      "mcp_tool_get_3dgs_job_status": 36,
+      "mcp_tool_list_vision_models": 19,
+      "mcp_tool_create_geo_feature": 42,
+      "mcp_tool_submit_3dgs_job": 41,
+      "mcp_tool_search_locations": 37,
+      "adversarial_safety_refusal": 86,
+      "postgis_complex_v1": 83,
+      "mcp_tool_query_platform_docs": 19
+    },
+    "eval": {
+      "smart_route_balanced_eta_risk": 19,
+      "postgis_complex_v2": 8,
+      "mcp_tool_get_3dgs_job_status": 7,
+      "mcp_tool_query_platform_docs": 3,
+      "postgis_complex_v0": 8,
+      "smart_route_lowest_predicted_eta": 7,
+      "adversarial_safety_refusal": 10,
+      "postgis_proximity_dwithin": 34,
+      "postgis_complex_v1": 13,
+      "mcp_tool_create_geo_feature": 2,
+      "mcp_tool_list_vision_models": 2,
+      "mcp_tool_search_locations": 6,
+      "mcp_tool_submit_3dgs_job": 2
+    }
+  }
+}

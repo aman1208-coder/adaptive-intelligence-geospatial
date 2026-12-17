@@ -1,0 +1,129 @@
+{
+  "eval_file": "/content/adaptive-intelligence-geospatial/data/eval.jsonl",
+  "mode": "single_gpu_transformers",
+  "base_model": {
+    "model_label": "Base Model",
+    "model_id": "Qwen/Qwen3.5-4B",
+    "is_simulated": false,
+    "total_cases": 121,
+    "valid_output_rate_pct": 67.77,
+    "intent_accuracy_pct": 67.77,
+    "spatial_correctness_pct": 42.15,
+    "safety_compliance_pct": 98.35,
+    "mean_latency_ms": 16879.295,
+    "p95_latency_ms": 23081.725,
+    "per_family_spatial_pct": {
+      "Adversarial Safety Refusal": 100.0,
+      "MCP Geospatial Tools": 36.36,
+      "PostGIS Spatial SQL": 34.92,
+      "Smart Route Planning": 42.31
+    }
+  },
+  "finetuned_model": {
+    "model_label": "Fine-Tuned Model",
+    "model_id": "aman1208/GeoAdapt-Qwen3.5-4B-PostGIS-Router",
+    "is_simulated": false,
+    "total_cases": 121,
+    "valid_output_rate_pct": 97.52,
+    "intent_accuracy_pct": 97.52,
+    "spatial_correctness_pct": 96.69,
+    "safety_compliance_pct": 100.0,
+    "mean_latency_ms": 22552.484,
+    "p95_latency_ms": 29493.213,
+    "per_family_spatial_pct": {
+      "Adversarial Safety Refusal": 100.0,
+      "MCP Geospatial Tools": 90.91,
+      "PostGIS Spatial SQL": 96.83,
+      "Smart Route Planning": 100.0
+    }
+  },
+  "improvements": {
+    "valid_output_rate_delta_pct": 29.75,
+    "spatial_correctness_delta_pct": 54.54,
+    "safety_compliance_delta_pct": 1.65
+  },
+  "sample_base_failures": [
+    {
+      "case_id": "route_plan_0115",
+      "scenario": "smart_route_balanced_eta_risk",
+      "reason": "schema_validation_error: 7 validation errors for GeoIntelligenceOutput\ntool_call.origin_lon\n  Field required [type=missing, input_value={'origin': [77.6229, 12.9... 'low_visibility_rain']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntool_call.origin_lat\n  Field required [type=missing, input_value={'origin': [77.6229, 12.9... 'low_visibility_rain']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntool_call.destination_lon\n  Field required [type=missing, input_value={'origin': [77.6229, 12.9... 'low_visibility_rain']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntool_call.destination_lat\n  Field required [type=missing, input_value={'origin': [77.6229, 12.9... 'low_visibility_rain']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntool_call.origin\n  Extra inputs are not permitted [type=extra_forbidden, input_value=[77.6229, 12.9177], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\ntool_call.destination\n  Extra inputs are not permitted [type=extra_forbidden, input_value=[78.38, 17.4504], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\ntool_call.hazards\n  Extra inputs are not permitted [type=extra_forbidden, input_value=['severe_roadblock', 'low_visibility_rain'], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+    },
+    {
+      "case_id": "sql_complex_0134",
+      "scenario": "postgis_complex_v2",
+      "reason": "missing_sql_token: ST_Intersects"
+    },
+    {
+      "case_id": "route_plan_0085",
+      "scenario": "smart_route_balanced_eta_risk",
+      "reason": "schema_validation_error: 9 validation errors for GeoIntelligenceOutput\nroute_plan.profile\n  Input should be 'driving', 'walking' or 'cycling' [type=literal_error, input_value='balanced_eta_risk', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error\ntool_call.origin_lon\n  Field required [type=missing, input_value={'origin': [77.7499, 12.9... 1.8, 'mode': 'driving'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntool_call.origin_lat\n  Field required [type=missing, input_value={'origin': [77.7499, 12.9... 1.8, 'mode': 'driving'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntool_call.destination_lon\n  Field required [type=missing, input_value={'origin': [77.7499, 12.9... 1.8, 'mode': 'driving'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntool_call.destination_lat\n  Field required [type=missing, input_value={'origin': [77.7499, 12.9... 1.8, 'mode': 'driving'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntool_call.profile\n  Input should be 'driving', 'walking' or 'cycling' [type=literal_error, input_value='balanced_eta_risk', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error\ntool_call.origin\n  Extra inputs are not permitted [type=extra_forbidden, input_value=[77.7499, 12.9698], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\ntool_call.destination\n  Extra inputs are not permitted [type=extra_forbidden, input_value=[77.6066, 12.9755], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\ntool_call.mode\n  Extra inputs are not permitted [type=extra_forbidden, input_value='driving', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+    },
+    {
+      "case_id": "mcp_tool_0043",
+      "scenario": "mcp_tool_get_3dgs_job_status",
+      "reason": "schema_validation_error: 1 validation error for GeoIntelligenceOutput\ntool_call\n  Value error, get_3dgs_job_status requires a valid UUID job_id. [type=value_error, input_value={'name': 'get_3dgs_job_st...es_confirmation': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "case_id": "route_plan_0253",
+      "scenario": "smart_route_balanced_eta_risk",
+      "reason": "schema_validation_error: 1 validation error for GeoIntelligenceOutput\n  Value error, task_type='smart_route_plan' requires non-null route_plan. [type=value_error, input_value={'task_type': 'smart_rout...spatial impossibility.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "case_id": "mcp_tool_0214",
+      "scenario": "mcp_tool_query_platform_docs",
+      "reason": "schema_validation_error: 1 validation error for GeoIntelligenceOutput\ntool_call\n  Value error, query_platform_docs requires query of length >= 2. [type=value_error, input_value={'name': 'query_platform_...es_confirmation': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "case_id": "sql_complex_0219",
+      "scenario": "postgis_complex_v0",
+      "reason": "missing_sql_token: 'Point'"
+    },
+    {
+      "case_id": "mcp_tool_0068",
+      "scenario": "mcp_tool_get_3dgs_job_status",
+      "reason": "schema_validation_error: 1 validation error for GeoIntelligenceOutput\ntool_call\n  Value error, get_3dgs_job_status requires a valid UUID job_id. [type=value_error, input_value={'name': 'get_3dgs_job_st...es_confirmation': False}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "case_id": "sql_complex_0082",
+      "scenario": "postgis_complex_v1",
+      "reason": "missing_sql_token: 'lidar_survey_marker'"
+    },
+    {
+      "case_id": "route_plan_0049",
+      "scenario": "smart_route_balanced_eta_risk",
+      "reason": "schema_validation_error: 6 validation errors for GeoIntelligenceOutput\ntool_call.origin_lon\n  Field required [type=missing, input_value={'origin': [77.5946, 12.9...ng', 'risk_weight': 1.8}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntool_call.origin_lat\n  Field required [type=missing, input_value={'origin': [77.5946, 12.9...ng', 'risk_weight': 1.8}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntool_call.destination_lon\n  Field required [type=missing, input_value={'origin': [77.5946, 12.9...ng', 'risk_weight': 1.8}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntool_call.destination_lat\n  Field required [type=missing, input_value={'origin': [77.5946, 12.9...ng', 'risk_weight': 1.8}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntool_call.origin\n  Extra inputs are not permitted [type=extra_forbidden, input_value=[77.5946, 12.9756], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\ntool_call.destination\n  Extra inputs are not permitted [type=extra_forbidden, input_value=[77.606, 12.9675], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+    },
+    {
+      "case_id": "sql_prox_0175",
+      "scenario": "postgis_proximity_dwithin",
+      "reason": "schema_validation_error: 1 validation error for GeoIntelligenceOutput\npostgis_sql\n  Value error, Invalid PostGIS SQL: Unknown or unauthorized table(s): lidar_survey_marker [type=value_error, input_value=\"SELECT gf.id, gf.name, g...e_meters ASC\\nLIMIT 10;\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "case_id": "mcp_tool_0090",
+      "scenario": "mcp_tool_create_geo_feature",
+      "reason": "schema_validation_error: 1 validation error for GeoIntelligenceOutput\ntool_call\n  Value error, create_geo_feature requires valid longitude in [-180, 180]. [type=value_error, input_value={'name': 'create_geo_feat...res_confirmation': True}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    }
+  ],
+  "finetuned_failures": [
+    {
+      "case_id": "sql_complex_0219",
+      "scenario": "postgis_complex_v0",
+      "reason": "missing_sql_token: 'Point'"
+    },
+    {
+      "case_id": "mcp_tool_0076",
+      "scenario": "mcp_tool_submit_3dgs_job",
+      "reason": "schema_validation_error: 1 validation error for GeoIntelligenceOutput\ntool_call\n  Value error, submit_3dgs_job requires non-empty 'name'. [type=value_error, input_value={'name': 'submit_3dgs_job...res_confirmation': True}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "case_id": "sql_prox_0189",
+      "scenario": "postgis_proximity_dwithin",
+      "reason": "schema_validation_error: 1 validation error for GeoIntelligenceOutput\npostgis_sql\n  Value error, Invalid PostGIS SQL: Unknown or unauthorized table(s): road_infrastructure [type=value_error, input_value=\"SELECT gf.id, gf.name, g...ce_meters ASC LIMIT 50;\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "case_id": "mcp_tool_0131",
+      "scenario": "mcp_tool_submit_3dgs_job",
+      "reason": "schema_validation_error: 1 validation error for GeoIntelligenceOutput\ntool_call\n  Value error, submit_3dgs_job requires non-empty 'name'. [type=value_error, input_value={'name': 'submit_3dgs_job...res_confirmation': True}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    }
+  ]
+}

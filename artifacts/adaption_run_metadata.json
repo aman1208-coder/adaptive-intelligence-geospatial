@@ -1,0 +1,14 @@
+{
+  "uploaded_dataset_id": "a4a1f8c2-9781-4598-8ec9-49b46fcb5628",
+  "adapted_dataset_id": "faf86794-c949-4312-9550-0b72416362e8",
+  "autoscientist_run_id": "ab318add-c88e-4de6-b4c8-640a6f857b47",
+  "resolved_base_model": "Qwen/Qwen3.5-4B",
+  "max_iterations": 2,
+  "target_win_rate": 0.88,
+  "status": "succeeded",
+  "iterations_completed": 2,
+  "best_win_rate": 0.6579,
+  "training_type": "lora",
+  "augmentation_domain_rows": 250,
+  "extracted_checkpoint_dir": "artifacts/best-checkpoint"
+}

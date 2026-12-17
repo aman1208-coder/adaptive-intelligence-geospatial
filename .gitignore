@@ -1,0 +1,20 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments & secrets
+.venv/
+venv/
+.env
+
+# Downloaded large checkpoints (publish via HF/Kaggle CLI)
+best-checkpoint.tgz
+best-checkpoint/
+*.safetensors
+*.bin
+*.gguf
+
+*.zip

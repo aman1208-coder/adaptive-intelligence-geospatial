@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geo-adaption-intelligence"
+version = "0.1.0"
+description = "Standalone Adaptive Intelligence Challenge package: NL-to-PostGIS Spatial SQL & Smart Routing Planner built on Adaption (Adaptive Data + AutoScientist)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.0",
+    "uvicorn>=0.29.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+adaption = [
+    "adaption>=0.1.0",
+    "huggingface-hub>=0.23.0",
+    "kagglehub>=0.3.0",
+]
+gpu-eval = [
+    "torch>=2.2.0",
+    "transformers>=4.43.0",
+    "accelerate>=0.31.0",
+    "peft>=0.11.0",
+    "safetensors>=0.4.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
